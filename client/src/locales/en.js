@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -188,6 +189,57 @@ export default {
     }
   },
 
+  // Restocking — budget slider + recommendations + submitted orders
+  restocking: {
+    title: 'Restocking',
+    description: 'Set a budget and we’ll recommend which items to restock based on demand forecasts.',
+    budgetLabel: 'Available budget',
+    budgetCaption: 'Drag to set how much you can spend on restocking.',
+    recommendations: 'Recommended items',
+    noRecommendations: 'No items need restocking at the selected budget.',
+    summary: {
+      itemsSelected: 'Items selected',
+      totalCost: 'Total cost',
+      remainingBudget: 'Remaining budget'
+    },
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      category: 'Category',
+      warehouse: 'Warehouse',
+      onHand: 'On Hand',
+      forecast: 'Forecast',
+      gap: 'Gap',
+      recommendedQty: 'Recommended Qty',
+      unitCost: 'Unit Cost',
+      lineTotal: 'Line Total',
+      leadTime: 'Lead Time',
+      days: 'days'
+    },
+    placeOrder: 'Place Order',
+    placing: 'Placing order…',
+    placed: 'Order submitted — see it in the Orders tab.',
+    placeError: 'Could not submit the order. Check the backend and try again.',
+    viewInOrders: 'View in Orders →'
+  },
+
+  // Submitted (restocking) orders shown inside the Orders page
+  submittedOrders: {
+    title: 'Submitted Orders',
+    empty: 'No restocking orders submitted yet.',
+    description: 'Restocking orders submitted from the Restocking tab.',
+    table: {
+      orderNumber: 'Order Number',
+      submittedAt: 'Submitted',
+      items: 'Items',
+      totalValue: 'Total Value',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      status: 'Status',
+      days: 'days'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -204,6 +256,7 @@ export default {
     shipped: 'Shipped',
     processing: 'Processing',
     backordered: 'Backordered',
+    submitted: 'Submitted',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
     adequate: 'Adequate'
