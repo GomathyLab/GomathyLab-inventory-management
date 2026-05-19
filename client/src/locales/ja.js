@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -188,6 +189,57 @@ export default {
     }
   },
 
+  // Restocking — 予算スライダー + 推奨 + 提出済み注文
+  restocking: {
+    title: '補充',
+    description: '予算を設定すると、需要予測に基づいて補充すべき品目を提案します。',
+    budgetLabel: '使用可能な予算',
+    budgetCaption: 'スライダーで補充に使える金額を設定します。',
+    recommendations: '推奨品目',
+    noRecommendations: '選択した予算では補充が必要な品目はありません。',
+    summary: {
+      itemsSelected: '選択品目数',
+      totalCost: '合計コスト',
+      remainingBudget: '残り予算'
+    },
+    table: {
+      sku: 'SKU',
+      itemName: '品名',
+      category: 'カテゴリ',
+      warehouse: '倉庫',
+      onHand: '在庫数',
+      forecast: '予測',
+      gap: '不足',
+      recommendedQty: '推奨数量',
+      unitCost: '単価',
+      lineTotal: '小計',
+      leadTime: 'リードタイム',
+      days: '日'
+    },
+    placeOrder: '注文を確定',
+    placing: '送信中…',
+    placed: '注文を送信しました。注文タブでご確認ください。',
+    placeError: '注文を送信できませんでした。バックエンドを確認してください。',
+    viewInOrders: '注文タブで確認 →'
+  },
+
+  // Submitted (restocking) orders shown inside the Orders page
+  submittedOrders: {
+    title: '提出済み注文',
+    empty: '補充注文はまだありません。',
+    description: '補充タブから送信された注文。',
+    table: {
+      orderNumber: '注文番号',
+      submittedAt: '送信日時',
+      items: '品目',
+      totalValue: '合計金額',
+      leadTime: 'リードタイム',
+      expectedDelivery: '配送予定日',
+      status: 'ステータス',
+      days: '日'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -204,6 +256,7 @@ export default {
     shipped: '出荷済み',
     processing: '処理中',
     backordered: 'バックオーダー',
+    submitted: '送信済み',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
     adequate: '適量'

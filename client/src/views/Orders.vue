@@ -74,6 +74,49 @@
           </table>
         </div>
       </div>
+
+      <!-- Submitted restocking orders — surfaced here so users can find orders
+           they placed from the Restocking tab without having to remember a new
+           page. Card is hidden entirely when nothing has been submitted, so the
+           Orders page stays clean for users who never use Restocking. -->
+      <div v-if="submittedOrders.length" class="card">
+        <div class="card-header">
+          <h3 class="card-title">
+            {{ t('submittedOrders.title') }} ({{ submittedOrders.length }})
+          </h3>
+        </div>
+        <p class="submitted-description">{{ t('submittedOrders.description') }}</p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>{{ t('submittedOrders.table.orderNumber') }}</th>
+                <th>{{ t('submittedOrders.table.submittedAt') }}</th>
+                <th>{{ t('submittedOrders.table.items') }}</th>
+                <th class="num">{{ t('submittedOrders.table.totalValue') }}</th>
+                <th class="num">{{ t('submittedOrders.table.leadTime') }}</th>
+                <th>{{ t('submittedOrders.table.expectedDelivery') }}</th>
+                <th>{{ t('submittedOrders.table.status') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="o in submittedOrders" :key="o.id">
+                <td><strong>{{ o.order_number }}</strong></td>
+                <td>{{ formatDate(o.submitted_at) }}</td>
+                <td>{{ t('orders.itemsCount', { count: o.items.length }) }}</td>
+                <td class="num"><strong>{{ currencySymbol }}{{ o.total_value.toLocaleString() }}</strong></td>
+                <td class="num">{{ o.lead_time_days }} {{ t('submittedOrders.table.days') }}</td>
+                <td>{{ formatDate(o.expected_delivery) }}</td>
+                <td>
+                  <span :class="['badge', getOrderStatusClass(o.status)]">
+                    {{ t(`status.${o.status.toLowerCase()}`) || o.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -95,6 +138,7 @@ export default {
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const submittedOrders = ref([])
 
     // Use shared filters
     const {
@@ -124,9 +168,22 @@ export default {
       }
     }
 
+    // Submitted restocking orders are not filtered server-side — they're a
+    // session-scoped list. Re-fetched on every mount and filter change so users
+    // who submit, navigate away, and come back always see the latest set.
+    const loadSubmittedOrders = async () => {
+      try {
+        submittedOrders.value = await api.getSubmittedRestockingOrders()
+      } catch (err) {
+        // Non-fatal: the rest of the Orders page still works without this list.
+        submittedOrders.value = []
+      }
+    }
+
     // Watch for filter changes and reload data
     watch([selectedPeriod, selectedLocation, selectedCategory, selectedStatus], () => {
       loadOrders()
+      loadSubmittedOrders()
     })
 
     const getOrdersByStatus = (status) => {
@@ -153,13 +210,17 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadSubmittedOrders()
+    })
 
     return {
       t,
       loading,
       error,
       orders,
+      submittedOrders,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
@@ -275,5 +336,18 @@ export default {
 .item-meta {
   font-size: 0.813rem;
   color: #64748b;
+}
+
+/* Submitted Orders section — right-aligned numeric columns and a muted
+   description line under the card title. */
+.submitted-description {
+  margin: -0.25rem 0 1rem;
+  color: #64748b;
+  font-size: 0.8125rem;
+}
+
+th.num,
+td.num {
+  text-align: right;
 }
 </style>
